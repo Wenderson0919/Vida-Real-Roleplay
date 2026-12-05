@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Painel de Notificacoes - VIDA REAL ROLEPLAY</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#050A07;color:#F2FFF7;font-family:system-ui,sans-serif;padding:20px}
+  .card{width:100%;max-width:460px;background:#0B1610;border:1.5px solid #00E676;border-radius:16px;padding:24px;box-shadow:0 0 32px rgba(0,230,118,.18)}
+  h1{margin:0 0 6px;font-size:20px;color:#00E676;letter-spacing:.5px}
+  p.sub{margin:0 0 18px;font-size:13px;color:#7FA892}
+  label{display:block;font-size:12px;color:#C5EBD6;margin:12px 0 5px;font-weight:600}
+  input,textarea{width:100%;box-sizing:border-box;background:#050A07;border:1px solid #1E4630;border-radius:10px;padding:10px 12px;color:#fff;font-size:14px}
+  input:focus,textarea:focus{outline:none;border-color:#00E676}
+  button{margin-top:18px;width:100%;background:#00E676;color:#04120A;border:none;border-radius:10px;padding:12px;font-size:15px;font-weight:800;cursor:pointer}
+  button:hover{background:#69F0AE}
+  .status{margin-top:14px;font-size:13px;padding:10px;border-radius:8px;display:none}
+  .ok{background:#0E3B23;color:#69F0AE;display:block}
+  .err{background:#3B1116;color:#FF8A80;display:block}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>VIDA REAL ROLEPLAY</h1>
+  <p class="sub">Painel de Avisos Push (Topico FCM: <b>vidareal_avisos</b>)</p>
+  <label>ID do Projeto Firebase (ex: vida-real-rp-12345)</label>
+  <input id="proj" placeholder="seu-project-id-firebase">
+  <label>Bearer Token OAuth2 (Firebase Cloud Messaging API v1)</label>
+  <input id="tok" type="password" placeholder="ya29.a0...">
+  <label>Titulo da Notificacao</label>
+  <input id="title" value="VIDA REAL ROLEPLAY - Aviso!">
+  <label>Mensagem</label>
+  <textarea id="body" rows="4" placeholder="Escreva o aviso, evento ou atualizacao..."></textarea>
+  <button onclick="sendPush()">ENVIAR NOTIFICACAO PARA TODOS</button>
+  <div id="st" class="status"></div>
+</div>
+<script>
+async function sendPush(){
+  const st = document.getElementById('st');
+  const proj = document.getElementById('proj').value.trim();
+  const tok = document.getElementById('tok').value.trim();
+  const title = document.getElementById('title').value.trim();
+  const body = document.getElementById('body').value.trim();
+  if(!proj || !tok || !body){ st.className='status err'; st.textContent='Preencha Project ID, Token e Mensagem (ou envie direto pelo Firebase Console > Messaging usando o topico vidareal_avisos).'; return; }
+  st.className='status ok'; st.textContent='Enviando...';
+  try {
+    const res = await fetch(`https://fcm.googleapis.com/v1/projects/${proj}/messages:send`, {
+      method:'POST',
+      headers:{'Authorization':'Bearer '+tok,'Content-Type':'application/json'},
+      body:JSON.stringify({message:{topic:'vidareal_avisos',notification:{title,body}}})
+    });
+    const txt = await res.text();
+    if(res.ok){ st.className='status ok'; st.textContent='Notificacao enviada para todos os jogadores!'; }
+    else { st.className='status err'; st.textContent='Erro FCM: '+txt; }
+  } catch(e){ st.className='status err'; st.textContent='Erro de rede: '+e.message; }
+}
+</script>
+</body>
+</html>

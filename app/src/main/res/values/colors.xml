@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorAccent">#00E676</color>
+    <color name="purple_200">#FF69F0AE</color>
+    <color name="purple_500">#FF00E676</color>
+    <color name="purple_700">#FF00C853</color>
+    <color name="teal_200">#FF69F0AE</color>
+    <color name="teal_700">#FF00C853</color>
+    <color name="black">#FF000000</color>
+    <color name="blue">#FF00E676</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="colorPrimary">#0A140F</color>
+    <color name="gray">#808080</color>
+    <color name="wallet_highlighted_text_holo_dark">#6600E676</color>
+    <color name="launcher_bg_deep">#050A07</color>
+    <color name="launcher_bg_mid">#0B1610</color>
+    <color name="launcher_panel_top">#E7102218</color>
+    <color name="launcher_panel_bottom">#D0060D09</color>
+    <color name="launcher_card_top">#DA12261B</color>
+    <color name="launcher_card_bottom">#C008130D</color>
+    <color name="launcher_border_soft">#4200E676</color>
+    <color name="launcher_border_bright">#9900E676</color>
+    <color name="launcher_accent_gold">#00E676</color>
+    <color name="launcher_accent_gold_bright">#69F0AE</color>
+    <color name="launcher_accent_teal">#00C853</color>
+    <color name="launcher_accent_teal_dark">#0E3B23</color>
+    <color name="launcher_accent_green">#00E676</color>
+    <color name="launcher_accent_blue">#69F0AE</color>
+    <color name="launcher_surface_line">#2D00E676</color>
+    <color name="launcher_text_primary">#F2FFF7</color>
+    <color name="launcher_text_secondary">#C5EBD6</color>
+    <color name="launcher_text_muted">#7FA892</color>
+    <color name="launcher_success">#00E676</color>
+    <color name="launcher_danger">#FF5252</color>
+</resources>
